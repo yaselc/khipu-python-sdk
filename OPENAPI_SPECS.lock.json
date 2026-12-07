@@ -1,8 +1,8 @@
 {
   "instant_payments": {
     "url": "https://docs.khipu.com/_bundle/apis/v3/instant-payments/openapi.yaml?download",
-    "sha256": "fed2ea6257dd035a6e75e615cb5858135a2db75bb5fd1bb5854c4955df1f93bf",
-    "downloaded_at": "2026-10-11"
+    "sha256": "b439a90b5fd6c723fd4288f4b0fe6ab66d58dc516251fd262f85991f4a8413c8",
+    "downloaded_at": "2026-12-07"
   },
   "automatic_payments": {
     "url": "https://docs.khipu.com/_bundle/apis/v1/automatic-payments/openapi.yaml?download",

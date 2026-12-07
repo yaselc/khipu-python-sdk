@@ -7,6 +7,20 @@ https://semver.org/
 
 ## [Unreleased]
 
+### Changed
+
+- **Instant Payments v3 specification refreshed (#65, audit #64).**
+  `openapi/khipu-instant-payments.yaml` is now the document Khipu publishes
+  as of 2026-12-07 (sha256 `b439a90b…a8413c8`, previously `fed2ea62…1f93bf`).
+  The change is purely additive: Khipu added
+  `POST /v3/receivers/{id}/rotateSecret` and its request and response schemas,
+  so the private generated client gains `post_receiver_rotate_secret` and
+  three models. No existing operation or model changes, the `direct_debit`
+  compatibility overlay still applies, and the Automatic Payments spec is
+  unchanged. The new operation returns a live receiver secret and is not
+  safely retryable; it is **not** exposed through `KhipuClient` (see the
+  README). No public API, runtime dependency or version changes.
+
 ## [0.4.0] - 2026-10-26
 
 A minor release (#60, #62) with the remaining remediations of the audit of
