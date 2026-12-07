@@ -853,6 +853,20 @@ in sync, but are not part of the supported API and may change shape when the
 specs are refreshed. Promoting any of them onto `KhipuClient` is a deliberate
 decision, not something to do because the generated code exists.
 
+One of the receiver endpoints needs particular care:
+`POST /v3/receivers/{id}/rotateSecret` (`post_receiver_rotate_secret`, for
+integrator merchants only) issues a new secret for a child receiver.
+
+- **It returns a sensitive credential.** The response body carries the new
+  secret in clear text, and the generated response model includes it in its
+  `repr`, so do not log, print or store that object or the raw response.
+- **It is not safely retryable.** Every call issues a new secret, and with
+  `grace_period_hours=0` the previous one stops working immediately. If a call
+  times out after the request was sent, you cannot tell whether the rotation
+  happened, and the only copy of the new secret may be lost.
+- **It is not part of the supported `KhipuClient` facade**, and nothing in the
+  SDK wraps, retries or redacts it.
+
 Note that Khipu marks `POST /v3/payments/{id}/refunds` as obsolete in favour of
 `POST /v3/payments/{id}/void`, and that it now refunds the full amount only.
 
