@@ -670,6 +670,56 @@ paths:
           description: Not found - Recurso no disponible
         '500':
           description: Internal server error - Servidor no pudo completar la solicitud
+  /v3/receivers/{id}/rotateSecret:
+    post:
+      operationId: postReceiverRotateSecret
+      summary: Rotate receiver secret
+      description: >
+        **Esta función sólo está disponible para los comercios de tipo
+        integrador.**
+
+        Genera un nuevo secreto para una cuenta de cobro hija y lo devuelve en
+        la respuesta. La cuenta de cobro hija usa ese secreto para firmar sus
+        llamadas a la API, por ejemplo para crear cobros. Solo el integrador
+        padre puede rotar el secreto de sus cuentas de cobro hijas, y se
+        autentica con su propia API key.
+
+        Con `grace_period_hours` se elige cuántas horas sigue funcionando el
+        secreto anterior. Así el integrador alcanza a cambiar al nuevo secreto
+        sin que las llamadas de la cuenta de cobro hija fallen. Con 0, el
+        secreto anterior deja de funcionar de inmediato.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            maxLength: 255
+          description: Identificador de la cuenta de cobro hija.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/receiver-post-receiver-rotate-secret'
+      responses:
+        '200':
+          description: >-
+            Operación exitosa. Devuelve el nuevo secreto de la cuenta de cobro
+            hija y la fecha en que el secreto anterior deja de funcionar.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/receiver-post-receiver-rotate-secret-2'
+        '400':
+          description: Bad request - Solicitud mal formada
+        '401':
+          description: Unauthorized - Credenciales no válidas o faltantes
+        '403':
+          description: Forbidden - Cliente no tiene privilegios
+        '404':
+          description: Not found - Recurso no disponible
+        '500':
+          description: Internal server error - Servidor no pudo completar la solicitud
   /v3/merchants/{id}/paymentMethods:
     get:
       operationId: getMerchantPaymentMethodsById
@@ -1792,6 +1842,52 @@ components:
                 type: boolean
                 description: Indica si la cuenta de cobro puede recibir pagos.
                 example: true
+    receiver-post-receiver-rotate-secret:
+      type: object
+      description: Objeto para rotar el secreto de una cuenta de cobro hija.
+      required:
+        - grace_period_hours
+      properties:
+        grace_period_hours:
+          type: integer
+          enum:
+            - 0
+            - 1
+            - 3
+            - 6
+            - 12
+            - 24
+          description: >-
+            Horas que el secreto anterior sigue funcionando después de la
+            rotación. Con 0 el secreto anterior deja de funcionar de inmediato.
+          example: 6
+    receiver-post-receiver-rotate-secret-2:
+      type: object
+      description: Objeto para respuesta de rotación del secreto de una cuenta de cobro.
+      required:
+        - receiver_id
+        - secret
+      properties:
+        receiver_id:
+          type: integer
+          description: Identificador único de la cuenta de cobro hija.
+          example: 934568
+        secret:
+          type: string
+          description: >-
+            Nuevo secreto de la cuenta de cobro hija. Úsalo para firmar las
+            llamadas a la API que hagas en nombre de esa cuenta, por ejemplo
+            para crear cobros.
+          example: b2025dc47a29a04592fa3c1191110370db0e208c
+        secret_expires_date:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: >-
+            Fecha (ISO-8601) en que el secreto anterior deja de funcionar. Es
+            `null` si `grace_period_hours` fue 0.
+          example: '2026-11-18T15:30:00Z'
     merchant-get-payment-methods:
       type: object
       required:

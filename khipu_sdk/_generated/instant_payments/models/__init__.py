@@ -27,6 +27,11 @@ from .receiver_get_receivers import ReceiverGetReceivers
 from .receiver_get_receivers_receivers_item import ReceiverGetReceiversReceiversItem
 from .receiver_post_receiver import ReceiverPostReceiver
 from .receiver_post_receiver_2 import ReceiverPostReceiver2
+from .receiver_post_receiver_rotate_secret import ReceiverPostReceiverRotateSecret
+from .receiver_post_receiver_rotate_secret_2 import ReceiverPostReceiverRotateSecret2
+from .receiver_post_receiver_rotate_secret_grace_period_hours import (
+    ReceiverPostReceiverRotateSecretGracePeriodHours,
+)
 from .refund_post_refund import RefundPostRefund
 from .refund_post_refund_2 import RefundPostRefund2
 from .refund_post_refund_type import RefundPostRefundType
@@ -59,6 +64,9 @@ __all__ = (
     "ReceiverGetReceiversReceiversItem",
     "ReceiverPostReceiver",
     "ReceiverPostReceiver2",
+    "ReceiverPostReceiverRotateSecret",
+    "ReceiverPostReceiverRotateSecret2",
+    "ReceiverPostReceiverRotateSecretGracePeriodHours",
     "RefundPostRefund",
     "RefundPostRefund2",
     "RefundPostRefundType",
